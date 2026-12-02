@@ -1,0 +1,785 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Specification and Simulation of Digital Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 27-11-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+\subsection{Normal forms}
+
+Formulae of propositional lofic might be represented in the form of:
+\begin{itemize}
+	\item \textbf{ROBDD}s, that is \textit{Reduced Ordered Binary Decision Diagrams}, which is a canonical form;
+	\item \textbf{CNF}s, that is \textit{Conjuctive Normal Forms}. These are the duals to \textit{Disjunctive Normal Forms}, which more or less map to PoS and SoP forms in boolean algebras.
+\end{itemize}
+
+\subsubsection{ROBDDs}
+
+Let's first focus on \textit{Ordered Binary Decision Diagrams} (without the R for simplicity).
+These are DAGs with:
+\begin{itemize}
+	\item An unique starting node;
+	\item All internal nodes labelled with a boolean variable $x_i$;
+	\item Leafs labeled 0 or 1.
+\end{itemize}
+
+There are 2 outgoing edges for each internal node, labeled $0$ or $1$, depending on $x_i = 0$ or $x_i = 1$.
+We infer on the OBDD by walking it as with any tree.
+
+We must apply an arbitrary total ordering to the variables $x_i$, and the variables must appear in ascending order along all paths of the diagram.
+This ensures no conflicting variable assignments along paths, which simplifies manipulation.
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Ordering}}
+
+\noindent
+These DAGs become \textit{Reduced} (with the R) when we eliminate redundancy in them.
+This is done by:
+\begin{itemize}
+	\item Removing duplicate terminal nodes;
+	\item Removing redundant tests;
+	\item Removing redundant non terminal nodes.
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/obdd.png}
+\end{center}
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Canonicity}}
+
+\noindent
+An ROBDD is a \textit{canonical} representation of Boolean function: for a given variable ordering, two functions are equivalent if and only if the graphs are isomorphic.
+This can be tested in linear time.
+
+We thus find that ROBDDs have a very desirable property: they are canonical, and the simplest form is canonical.
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Ordering}}
+
+\noindent
+Of course, ordering plays a key role in efficiency.
+Once an ordering is chosen, the representation is unique (canonical).
+So chosing different orders might give different diagrams, with some simpler than others.
+
+This is bad news.
+Finding an optimal variable ordering is NP-Hard, and some pathologic functions have exponential BDD size for all orders.
+
+The good news is that many functions/tasks have reasonable size ROBDDs, and algorithms remain practical up to 106 node OBDDs.
+Heuristic ordering methods are also generally satisfactory.
+
+What works in practice is:
+\begin{itemize}
+	\item Application-specific heuristics e.g. DFS-based ordering for combinational circuits;
+	\item Dynamic ordering based on variable sifting (R. Rudell).
+\end{itemize}
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Circuits}}
+
+\noindent
+Given a multilevel network and an ordering for the variables, to get the BDD we proceed through the network from the inputs, building the BDD for the gate output, applying the gate function to the BDDs of the gate inputs.
+
+\subsubsection{Application in ROBDDs}
+
+The \textbf{application} function is the fundamental function on ROBDDs.
+Application takes in two boolean functions ($f$ and $g$), expressed as ROBDDs, and a certain operator $\text{op}$:
+$$
+\mathrm{apply}\left( \text{op}, f, g, \right)
+$$
+and gives back the application of operator $\text{op}$ on $f$ and $g$, itself another ROBDD.
+Usually we just write:
+$$
+f \ \text{op} \ g
+$$
+for simplicty.
+
+The application itself is done through the recursive use of Shannon's expansion:
+$$
+\begin{aligned}
+	f \ \text{op}\  g &= x' \cdot \left( f(x = 0) \ \text{op}\  g(x = 0) \right) \\
+				      &+ x \cdot \left( f(x = 1) \ \text{op}\  g(x = 1) \right)
+\end{aligned}
+$$
+
+The practical computation is split in 4 cases.
+Given the ROBDDs of $f$ and $g$ with roots $r_f$ and $r_g$ with labels $l_f$ and $l_g$:
+\begin{enumerate}
+	\item If $r_f$ and $r_g$ are terminal nodes, create a terminal node labelled $w = l_f \ \text{op} \ l_g$;
+
+	\item If neither is terminal, but both are labelled with variable $x$x, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=left(r_f), C=left(r_g))$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B’=right(r_f), C’=right(r_g))$.
+
+		This is just pure recursion:
+		\begin{center}
+			\includegraphics[scale=0.26]{../figures/pure_recurse.png}
+		\end{center}
+
+	\item If $r_f$ is labelled with variable $x$ and $C=r_g$ is a terminal node or is labelled with $y$ and $y > x$ in the ordering, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=left(r_f), C=r_g)$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B’=right(r_f), C=r_g)$.
+
+	\item Iif $r_g$ is labelled with variable $x$ and $B=r_f$ is a terminal node or is labelled with $y$ and $y > x$ in the ordering, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=r_f, C=left(r_g))$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B=r_f, C’=right(r_g))$.
+\end{enumerate}
+
+\subsubsection{CNFs}
+
+The other kind.
+
+This is tied to the \textbf{SAT} problem (\textit{boolean SATisfiability problem}).
+
+We say that a boolean formula is in \textbf{CNF} (\textit{Conjunctive Normal Form}) when it is the  logical conjunction (AND) of clauses.
+
+The SAT problem is: does there exist an assignment of Boolean values to variables $V$ which satisfies the CNF formula, setting at least one literal in each, clause to 1?
+
+The SAT problem is the literal definition of an NP-complete problem, so it is obviously difficult to prove that a formula is satisfiable.
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Converting to CNF}}
+
+\noindent
+The CNF of a given formula is really the expression on when that formula is negated, over the space given by inputs and outputs.
+Kind of weird to put it this way.
+Take an AND gate $a \cdot b = c$: its output has the following implications:
+$$
+\begin{cases}
+	a' \implies c' &\equiv a + c' \\
+	b' \implies c' &\equiv b + c' \\
+	c' \implies a' + b' &\equiv c + a' + b'
+\end{cases}
+$$
+Thus we can represent it as:
+$$
+(a + c') (b + c') (c + a' + b')
+$$
+
+The same can be done for all basic logic gates, and thus for all circuits:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/poses.png}
+\end{center}
+
+\par\smallskip
+\noindent
+\textbf{\textsf{SAT verification}}
+
+\noindent
+When we have a formula in CNF form, we can apply a SAT verification algorithm, the \textbf{DPLL} (\textit{Davis–Putnam–Logemann–Loveland}) algorithm.
+
+The basic backtracking algorithm runs by choosing a literal, assigning a truth value to it, simplifying the formula and then recursively checking if the simplified formula is satisfiable; if this is the case, the original formula is satisfiable; otherwise, the same recursive check is done assuming the opposite truth value. 
+
+We can expand on this:
+\begin{itemize}
+	\item \textbf{Unit Clause Rule}: we assign any single literal clause to \textit{true}.
+		Then we iteratively apply \textit{Boolean Constraint Propagation} (\textbf{BCP}), that is we simplify sums that contain the eliminated literal (by removing them), and the ones that contain the eliminated literal, negated (by removing the literal from them).
+
+		\begin{center}
+			\includegraphics[scale=0.26]{../figures/bcp.png}
+		\end{center}
+\end{itemize}
+
+Here too, the \textit{ordering} significantly impacts the size of the search tree.
+Ordering schemes can be static or dynamic.
+
+Today's tools can handle formulae up to a million variables and 3-4 million clauses can be solved in a few hours.
+This, of cousre, mostly for structured instances (e.g. formulas derived from real-world circuits and systems).
+
+\subsection{Temporal logic}
+
+Temporal logic is a type of modal logic that was originally
+developed by philosophers to study different modes of “truth”.
+Temporal logic provides a formal system for qualitatively
+describing and reasoning about how the truth values of
+assertions change
+over time.
+It is appropriate for describing the time-varying behavior of
+systems (or programs).
+
+The main consideration here is about time itself (real philosophical).
+Time can be:
+\begin{itemize}
+	\item \textbf{Linear}: at any time there is only one possible future moment, linear
+behavioral trace;
+	\item \textbf{Branching}: at any time, there are different possible futures, tree-like
+trace structures.
+\end{itemize}
+
+\subsubsection{PLTL}
+
+The basic model of linear time is the \textbf{timeline}, which is the basis of (\textit{Propositional Linear Temporal Logic}, \textbf{PLTL}).
+A timeline is a totally ordered set $(S,<)$, isomorphic to $(N,<)$ (the natural numbers): discrete, an initial moment without predecessors, infinite into the future.
+
+Let $AP$ be set of atomic propositions: a linear time structure is $M=(S, x, L)$.
+\begin{itemize}
+	\item $S$ is a set of states, not necessarily over time;
+	\item $x$ is a map from $N \rightarrow S$ indicating an infinite sequence of states;
+	\item $L$ is a map from $S \rightarrow 2^{AP}$ labeling each state with the set of atomic propositions in AP true at the state $S$.
+\end{itemize}
+
+\subsubsection{PLTL temporal quantifiers}
+
+Some basic temporal \textit{quantifiers} should be defined:
+\begin{itemize}
+	\item $F \, p$: means "eventually $p$";
+	\item $G \, p$: means "always $p$";
+	\item $X \, p$, means "next time $p$";
+	\item $p \, U \, q$ means "$p$ until $q$".
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/tempop.png}
+\end{center}
+
+The set of formulae of PLTL is the least set of formulae
+generated by the following rules:
+\begin{itemize}
+	\item 
+Atomic propositions are formulae;
+\item With $p$ and $q$ formulae, the application of temporal operators to $p$ and $q$ are formulae.
+\end{itemize}
+The other formulae can be introduced as abbreviations.
+
+The emantics of a formula $p$ of PLTL with respect to a linear-time structure $M=(S, x, L)$ are that $(M, x) \models p$, that is "in a structure $M$, the formula $p$ is true of timeline $x$.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/temporal_semantics.png}
+\end{center}
+
+There is also \textbf{duality} to exploit of temporal operators:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/temporal_duality.png}
+\end{center}
+
+\subsubsection{PLTL satisfiability}
+
+As always, a PLTL formula $p$ is \textit{satisfiable} iff there exists $M=(S, x, L)$ such
+that $(M, x) \models p$, that is there is a \textit{model} of $p$ (any such structure defines a model of $p$).
+
+\subsubsection{Safety property and liveness property in PLTL}
+
+PLTL can be ussed to express the \textbf{safety} and \textbf{liveness} properties we first mentioned in 9.3.4.
+\begin{itemize}
+\item The \textbf{safety property} is that nothing bad ever happens:
+$$
+\forall t \, ( \text{valid}(t) \implies \neg \text{valid}(t) )
+\equiv
+G \, ( \text{valid} \implies X \neg \text{valid} )
+$$
+
+\item The \textbf{liveness property} is that something good will eventually happen:
+$$
+\forall t \, ( \text{ready} (t) \implies \exists t' \geq t, \, \text{accepted}(t') )
+\equiv
+G \, ( \text{ready} \implies F \text{accepted} )
+$$
+
+\end{itemize}
+
+\subsection{BTTL}
+
+This is the alternative representation.
+Here the structure of time is an infinite tree, where each instant may have, many successor instants.
+Along each path in the tree, the corresponding timeline is isomorphic to $N$.
+
+
+\subsubsection{BTTL temporal quantifiers}
+The state quantifiers are the same of PLTL.
+
+Some \textit{path quantifiers}, though, must be added, implying that a certain future state (branching) can be reached:
+\begin{itemize}
+	\item $A$ means "for all paths";
+	\item $E$ means "there exists at least one path".
+\end{itemize}
+of course, to some future state.
+
+\subsubsection{BTTL and PLTL}
+
+In linear time logic, temporal operators describe events along
+a single future.
+However, when a linear formula is used for
+specification, there is usually an
+implicit universal
+quantification over all possible futures (linear traces).
+
+In contrast, in branching time logic the operators usually
+reflect the branching nature of time by allowing
+explicit
+quantification over possible futures in any state.
+
+One supporting argument for branching time logic is that it offers the
+ability to reason about
+existential properties in addition to
+universal
+properties.
+But, it requires some knowledge of internal state for branching, closer
+to implementation than PLTL that describes properties of observable
+traces and has simpler fairness assumptions.
+
+\subsection{CTL}
+
+\textbf{CTL} (\textit{Computation Tree Logic}) is a form of BTTL.
+In CTL the paths in a tree are the possible computations or behaviors of the system.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/ctl.png}
+\end{center}
+
+\subsubsection{CTL temporal operators}
+
+BTTL operators map 1:1 to CTL operators.
+In fact, every atomic proposition is a CTL formula, so we can map atomic propositions directly to computation trees.
+
+If $f$ and $g$ are CTL formulae, then the following are also CTL formulae:
+\[
+\neg f,\quad f \land g,\quad AXf,\quad EXf,\quad
+A(f\,U\,g),\quad E(f\,U\,g).
+\]
+
+\paragraph{\textsf{Other operators}}
+\[
+\begin{aligned}
+AFg &= A(\text{true}\ U\ g) \\
+EFg &= E(\text{true}\ U\ g) \\
+AGf &= \neg E(\text{true}\ U\ \neg f) \\
+EGf &= \neg A(\text{true}\ U\ \neg f)
+\end{aligned}
+\]
+
+\paragraph{\textsf{Sufficient operators}}
+
+The operators $EX$, $E(\cdot\ U\ \cdot)$ and $EG$ are
+sufficient to characterize the entire logic.
+
+For example:
+\[
+\begin{aligned}
+EFp &= E(\text{true}\ U\ p) \\
+AXp &= \neg EX\neg p \\
+AGp &= \neg EF\neg p
+\end{aligned}
+\]
+
+\[
+A(q\ U\ p) =
+\neg\left(
+E\left(
+((\neg p\ U\ \neg q)\land\neg p)
+\right)
+\lor EG\neg p
+\right)
+\]
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/ctl_ops.png}
+\end{center}
+
+\subsubsection{BTTL satisfiability (Kripke structures)}
+
+A \textbf{Kripke} structure is a triple:
+$$
+M = (S, R, L)
+$$
+where:
+\begin{itemize}
+	\item $S$ is a set of states;
+	\item $R \subset S^2$ is a transition relation (state $s_i$ transitions to state $s_j$);
+	\item $L$ is a map from $S \rightarrow 2^{AP}$ labeling each state with the set of atomic propositions in AP true at the state $S$, same as PLTL.
+\end{itemize}
+
+Basically, a Kripke structure is the model on which we check models for CTL (and thus BTTL) formulas.
+
+$R$ is \textit{total}:
+$
+\forall s \in S
+$
+there exists  a state $s' \in S$ such that $(s, s') \in R$.
+
+A \textbf{path} in $M$ is an infinite sequence of states $x = s_0, s_1, ...$, where for each adjacent pair $s_i$, $s_j$, $(s_i, s_j) \in R$ holds.
+
+The truth of a CTL formula is then defined inductively:
+
+\begin{itemize}
+    \item $(M,s_0) \models p$ iff $p \in L(s_0)$,
+    for atomic proposition $p$.
+
+    \item $(M,s_0) \models \neg p$ iff
+    $(M,s_0) \not\models p$.
+
+    \item $(M,s_0) \models p \land q$ iff
+    $(M,s_0) \models p$ and $(M,s_0) \models q$.
+
+    \item $(M,s_0) \models AX\,p$ iff
+    $\forall t,\ (s_0,t) \in R$,
+    $(M,t) \models p$.
+
+    \item $(M,s_0) \models EX\,p$ iff
+    $\exists t,\ (s_0,t) \in R$,
+    $(M,t) \models p$.
+
+    \item $(M,s_0) \models A(p\,U\,q)$ iff
+    $\forall x = s_0,s_1,s_2,\ldots,\ \exists j \geq 0$,
+    $(M,s_j) \models q$ and
+    $\forall k,\ 0 \leq k < j$,
+    $(M,s_k) \models p$.
+
+    \item $(M,s_0) \models E(p\,U\,q)$ iff
+    $\exists x = s_0,s_1,s_2,\ldots,\ \exists j \geq 0$,
+    $(M,s_j) \models q$ and
+    $\forall k,\ 0 \leq k < j$,
+    $(M,s_k) \models p$.
+\end{itemize}
+
+\end{document}
