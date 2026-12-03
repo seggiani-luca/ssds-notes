@@ -461,7 +461,7 @@ We need a better form of lookahead circuit.
 We can derive the lookahead formulas by examining the implementation of a given adder. We had established that the carry bit of a full adder computing $x+y$ is given by:
 
 \[
-C_i = G_i + P_i \cdot C_{in}
+	C_i = G_i + P_i \cdot C_{in}
 \]
 
 where $G_i = x_i \cdot y_i$ and $P_i = x_i \oplus y_i$ are called the \textit{generate} and \textit{propagate} signals of the carry at bit $i$. Intuitively, these indicate whether a carry is generated or propagated at bit $i$, respectively.
@@ -469,23 +469,23 @@ where $G_i = x_i \cdot y_i$ and $P_i = x_i \oplus y_i$ are called the \textit{ge
 We can then derive the expanded formulas by repeated substitution:
 
 \[
-C_0 = G_0 + P_0 \cdot C_{in}
+	C_0 = G_0 + P_0 \cdot C_{in}
 \]
 
 \[
-C_1 = G_1 + P_1 \cdot G_0 + P_1 \cdot P_0 \cdot C_{in}
+	C_1 = G_1 + P_1 \cdot G_0 + P_1 \cdot P_0 \cdot C_{in}
 \]
 
 \[
-C_2 = G_2 + P_2 \cdot G_1 + P_2 \cdot P_1 \cdot G_0 + P_2 \cdot P_1 \cdot P_0 \cdot C_{in}
+	C_2 = G_2 + P_2 \cdot G_1 + P_2 \cdot P_1 \cdot G_0 + P_2 \cdot P_1 \cdot P_0 \cdot C_{in}
 \]
 
 \[
-\begin{aligned}
-C_3 ={}& G_3 + P_3 \cdot G_2 + P_3 \cdot P_2 \cdot G_1 \\
-&+ P_3 \cdot P_2 \cdot P_1 \cdot G_0 \\
-&+ P_3 \cdot P_2 \cdot P_1 \cdot P_0 \cdot C_{in}
-\end{aligned}
+	\begin{aligned}
+		C_3 ={} & G_3 + P_3 \cdot G_2 + P_3 \cdot P_2 \cdot G_1    \\
+		        & + P_3 \cdot P_2 \cdot P_1 \cdot G_0              \\
+		        & + P_3 \cdot P_2 \cdot P_1 \cdot P_0 \cdot C_{in}
+	\end{aligned}
 \]
 
 These carry signals are then fed directly to their respective full adders, which no longer need to wait for the carry to ripple through the preceding full adders.
@@ -543,11 +543,11 @@ Also, it is often impossible to simulate all input sequences to completely verif
 Other things we must consider:
 \begin{itemize}
 	\item On generation of input sequences:
-we exercise a small fraction of system operations, based on manually developed patterns.
-Patterns often biased towards anticipated sources of errors, but errors occur unexpectedly;
+	      we exercise a small fraction of system operations, based on manually developed patterns.
+	      Patterns often biased towards anticipated sources of errors, but errors occur unexpectedly;
 
 	\item On generation of expected outputs:
-it is often difficult to compare outputs from different models and simulators
+	      it is often difficult to compare outputs from different models and simulators
 
 \end{itemize}
 
@@ -558,15 +558,15 @@ We might also encounter misunderstandings and inconsistencies due to increasing 
 \textbf{Automated synthesis} might be an alternative to simulation and post-design verification, through the use of \textit{correct-by-construction} techniques.
 
 \begin{itemize}
-    \item Logic synthesis techniques have been successful in automating low-level (gate-level) logic design;
-    \item Further progress is needed to automate the design process at higher levels of abstraction.
+	\item Logic synthesis techniques have been successful in automating low-level (gate-level) logic design;
+	\item Further progress is needed to automate the design process at higher levels of abstraction.
 \end{itemize}
 
 Until synthesis technology matures, high-level design must still be performed manually, which requires post-design verification.
 
 \begin{itemize}
-    \item The top-level specification and design must always be checked against the properties of the underlying idea;
-    \item There is no golden reference at this level.
+	\item The top-level specification and design must always be checked against the properties of the underlying idea;
+	\item There is no golden reference at this level.
 \end{itemize}
 
 \subsubsection{Formal verification}
@@ -599,7 +599,7 @@ Possible mathematical models are:
 \begin{itemize}
 	\item \textit{Boolean functions} (which fall under \textbf{propositional logic}): how to represent and manipulate data on computers (bits of information);
 	\item \textbf{First-order logic}: needed to represent "high level" designs where a concept of variables and quantifiers makes sense;
-	\item \textbf{Higher-order logic}, such as \textit{theorem proving}: to us often an interactive (and computer assisted) method to prove conclusions based on a given property. 
+	\item \textbf{Higher-order logic}, such as \textit{theorem proving}: to us often an interactive (and computer assisted) method to prove conclusions based on a given property.
 \end{itemize}
 
 \subsubsection{Simulation vs. Formal verification}
@@ -618,22 +618,22 @@ but instead to:
 To summarize:
 
 \begin{itemize}
-    \item \textbf{Simulation}:
-    \begin{itemize}
-        \item Complete (realistic) model;
-        \item Partial verification.
-    \end{itemize}
+	\item \textbf{Simulation}:
+	      \begin{itemize}
+		      \item Complete (realistic) model;
+		      \item Partial verification.
+	      \end{itemize}
 
-    \item \textbf{Verification}:
-    \begin{itemize}
-        \item Partial (abstract) model;
-        \item Complete verification.
-    \end{itemize}
+	\item \textbf{Verification}:
+	      \begin{itemize}
+		      \item Partial (abstract) model;
+		      \item Complete verification.
+	      \end{itemize}
 \end{itemize}
 
 \begin{itemize}
-    \item Simulation is still needed to refine specifications, especially for large, complete designs.
-    \item Verification can generate counterexamples (error traces), although false negatives are possible.
+	\item Simulation is still needed to refine specifications, especially for large, complete designs.
+	\item Verification can generate counterexamples (error traces), although false negatives are possible.
 \end{itemize}
 
 \subsubsection{Formal specification}
@@ -641,9 +641,9 @@ To summarize:
 A \textit{specification} is a description of a system and its desired properties.
 It's useful as a communication device:
 \begin{itemize}
-\item Between customer and designer;
-\item Between designer and implementor;
-\item Between implementors and tester.
+	\item Between customer and designer;
+	\item Between designer and implementor;
+	\item Between implementors and tester.
 \end{itemize}
 It is a companion document to the system’s source code, but at a
 higher level of abstraction
@@ -665,10 +665,10 @@ specified will possess other desired properties.
 At this points other terms can be defined in function of specification:
 \begin{itemize}
 	\item \textbf{Formal validation}: Can we use logic to help ensuring that
-the specification is complete, consistent, and accurately
-captures the customer’s requirements?
+	      the specification is complete, consistent, and accurately
+	      captures the customer’s requirements?
 	\item \textbf{Formal verification}: Can we use logic to help ensuring that
-the system built faithfully implements its specification?
+	      the system built faithfully implements its specification?
 \end{itemize}
 
 A method is said to be \textit{formal} if its rules for manipulation are based on
@@ -723,24 +723,24 @@ truth on a structure.
 
 \begin{itemize}
 	\item \textbf{Interactive} (deductive) methods:
-\begin{itemize}
-	\item 
-Theorem Proving: relationship between a specification and an
-implementation is a theorem in a logic, to be proven within the
-context of a proof calculus.
-\end{itemize}
+	      \begin{itemize}
+		      \item
+		            Theorem Proving: relationship between a specification and an
+		            implementation is a theorem in a logic, to be proven within the
+		            context of a proof calculus.
+	      \end{itemize}
 
 	\item \textbf{Automated} methods:
-		\begin{itemize}
-			\item Combinational Equivalence Checking: proof of structural equivalence
-of logic designs;
-\item Sequential Equivalence Checking: proof of behavioral equivalence of
-FSMs;
-\item Model Checking: proof of (temporal) logic properties (safety \&
-liveness) against a semantic model of the design;
-\item Invariant Checking (safety property);
-\item Language Containment (model checking of $\omega$-automata.
-		\end{itemize}
+	      \begin{itemize}
+		      \item Combinational Equivalence Checking: proof of structural equivalence
+		            of logic designs;
+		      \item Sequential Equivalence Checking: proof of behavioral equivalence of
+		            FSMs;
+		      \item Model Checking: proof of (temporal) logic properties (safety \&
+		            liveness) against a semantic model of the design;
+		      \item Invariant Checking (safety property);
+		      \item Language Containment (model checking of $\omega$-automata.
+	      \end{itemize}
 \end{itemize}
 
 \end{document}

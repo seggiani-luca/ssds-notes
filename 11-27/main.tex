@@ -441,21 +441,21 @@ Given a multilevel network and an ordering for the variables, to get the BDD we 
 The \textbf{application} function is the fundamental function on ROBDDs.
 Application takes in two boolean functions ($f$ and $g$), expressed as ROBDDs, and a certain operator $\text{op}$:
 $$
-\mathrm{apply}\left( \text{op}, f, g, \right)
+	\mathrm{apply}\left( \text{op}, f, g, \right)
 $$
 and gives back the application of operator $\text{op}$ on $f$ and $g$, itself another ROBDD.
 Usually we just write:
 $$
-f \ \text{op} \ g
+	f \ \text{op} \ g
 $$
 for simplicty.
 
 The application itself is done through the recursive use of Shannon's expansion:
 $$
-\begin{aligned}
-	f \ \text{op}\  g &= x' \cdot \left( f(x = 0) \ \text{op}\  g(x = 0) \right) \\
-				      &+ x \cdot \left( f(x = 1) \ \text{op}\  g(x = 1) \right)
-\end{aligned}
+	\begin{aligned}
+		f \ \text{op}\  g & = x' \cdot \left( f(x = 0) \ \text{op}\  g(x = 0) \right) \\
+		                  & + x \cdot \left( f(x = 1) \ \text{op}\  g(x = 1) \right)
+	\end{aligned}
 $$
 
 The practical computation is split in 4 cases.
@@ -465,10 +465,10 @@ Given the ROBDDs of $f$ and $g$ with roots $r_f$ and $r_g$ with labels $l_f$ and
 
 	\item If neither is terminal, but both are labelled with variable $x$x, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=left(r_f), C=left(r_g))$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B’=right(r_f), C’=right(r_g))$.
 
-		This is just pure recursion:
-		\begin{center}
-			\includegraphics[scale=0.26]{../figures/pure_recurse.png}
-		\end{center}
+	      This is just pure recursion:
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/pure_recurse.png}
+	      \end{center}
 
 	\item If $r_f$ is labelled with variable $x$ and $C=r_g$ is a terminal node or is labelled with $y$ and $y > x$ in the ordering, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=left(r_f), C=r_g)$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B’=right(r_f), C=r_g)$.
 
@@ -496,15 +496,15 @@ The CNF of a given formula is really the expression on when that formula is nega
 Kind of weird to put it this way.
 Take an AND gate $a \cdot b = c$: its output has the following implications:
 $$
-\begin{cases}
-	a' \implies c' &\equiv a + c' \\
-	b' \implies c' &\equiv b + c' \\
-	c' \implies a' + b' &\equiv c + a' + b'
-\end{cases}
+	\begin{cases}
+		a' \implies c'      & \equiv a + c'      \\
+		b' \implies c'      & \equiv b + c'      \\
+		c' \implies a' + b' & \equiv c + a' + b'
+	\end{cases}
 $$
 Thus we can represent it as:
 $$
-(a + c') (b + c') (c + a' + b')
+	(a + c') (b + c') (c + a' + b')
 $$
 
 The same can be done for all basic logic gates, and thus for all circuits:
@@ -519,16 +519,16 @@ The same can be done for all basic logic gates, and thus for all circuits:
 \noindent
 When we have a formula in CNF form, we can apply a SAT verification algorithm, the \textbf{DPLL} (\textit{Davis–Putnam–Logemann–Loveland}) algorithm.
 
-The basic backtracking algorithm runs by choosing a literal, assigning a truth value to it, simplifying the formula and then recursively checking if the simplified formula is satisfiable; if this is the case, the original formula is satisfiable; otherwise, the same recursive check is done assuming the opposite truth value. 
+The basic backtracking algorithm runs by choosing a literal, assigning a truth value to it, simplifying the formula and then recursively checking if the simplified formula is satisfiable; if this is the case, the original formula is satisfiable; otherwise, the same recursive check is done assuming the opposite truth value.
 
 We can expand on this:
 \begin{itemize}
 	\item \textbf{Unit Clause Rule}: we assign any single literal clause to \textit{true}.
-		Then we iteratively apply \textit{Boolean Constraint Propagation} (\textbf{BCP}), that is we simplify sums that contain the eliminated literal (by removing them), and the ones that contain the eliminated literal, negated (by removing the literal from them).
+	      Then we iteratively apply \textit{Boolean Constraint Propagation} (\textbf{BCP}), that is we simplify sums that contain the eliminated literal (by removing them), and the ones that contain the eliminated literal, negated (by removing the literal from them).
 
-		\begin{center}
-			\includegraphics[scale=0.26]{../figures/bcp.png}
-		\end{center}
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/bcp.png}
+	      \end{center}
 \end{itemize}
 
 Here too, the \textit{ordering} significantly impacts the size of the search tree.
@@ -552,9 +552,9 @@ The main consideration here is about time itself (real philosophical).
 Time can be:
 \begin{itemize}
 	\item \textbf{Linear}: at any time there is only one possible future moment, linear
-behavioral trace;
+	      behavioral trace;
 	\item \textbf{Branching}: at any time, there are different possible futures, tree-like
-trace structures.
+	      trace structures.
 \end{itemize}
 
 \subsubsection{PLTL}
@@ -586,9 +586,9 @@ Some basic temporal \textit{quantifiers} should be defined:
 The set of formulae of PLTL is the least set of formulae
 generated by the following rules:
 \begin{itemize}
-	\item 
-Atomic propositions are formulae;
-\item With $p$ and $q$ formulae, the application of temporal operators to $p$ and $q$ are formulae.
+	\item
+	      Atomic propositions are formulae;
+	\item With $p$ and $q$ formulae, the application of temporal operators to $p$ and $q$ are formulae.
 \end{itemize}
 The other formulae can be introduced as abbreviations.
 
@@ -612,19 +612,19 @@ that $(M, x) \models p$, that is there is a \textit{model} of $p$ (any such stru
 
 PLTL can be ussed to express the \textbf{safety} and \textbf{liveness} properties we first mentioned in 9.3.4.
 \begin{itemize}
-\item The \textbf{safety property} is that nothing bad ever happens:
-$$
-\forall t \, ( \text{valid}(t) \implies \neg \text{valid}(t) )
-\equiv
-G \, ( \text{valid} \implies X \neg \text{valid} )
-$$
+	\item The \textbf{safety property} is that nothing bad ever happens:
+	      $$
+		      \forall t \, ( \text{valid}(t) \implies \neg \text{valid}(t) )
+		      \equiv
+		      G \, ( \text{valid} \implies X \neg \text{valid} )
+	      $$
 
-\item The \textbf{liveness property} is that something good will eventually happen:
-$$
-\forall t \, ( \text{ready} (t) \implies \exists t' \geq t, \, \text{accepted}(t') )
-\equiv
-G \, ( \text{ready} \implies F \text{accepted} )
-$$
+	\item The \textbf{liveness property} is that something good will eventually happen:
+	      $$
+		      \forall t \, ( \text{ready} (t) \implies \exists t' \geq t, \, \text{accepted}(t') )
+		      \equiv
+		      G \, ( \text{ready} \implies F \text{accepted} )
+	      $$
 
 \end{itemize}
 
@@ -684,18 +684,18 @@ In fact, every atomic proposition is a CTL formula, so we can map atomic proposi
 
 If $f$ and $g$ are CTL formulae, then the following are also CTL formulae:
 \[
-\neg f,\quad f \land g,\quad AXf,\quad EXf,\quad
-A(f\,U\,g),\quad E(f\,U\,g).
+	\neg f,\quad f \land g,\quad AXf,\quad EXf,\quad
+	A(f\,U\,g),\quad E(f\,U\,g).
 \]
 
 \paragraph{\textsf{Other operators}}
 \[
-\begin{aligned}
-AFg &= A(\text{true}\ U\ g) \\
-EFg &= E(\text{true}\ U\ g) \\
-AGf &= \neg E(\text{true}\ U\ \neg f) \\
-EGf &= \neg A(\text{true}\ U\ \neg f)
-\end{aligned}
+	\begin{aligned}
+		AFg & = A(\text{true}\ U\ g)           \\
+		EFg & = E(\text{true}\ U\ g)           \\
+		AGf & = \neg E(\text{true}\ U\ \neg f) \\
+		EGf & = \neg A(\text{true}\ U\ \neg f)
+	\end{aligned}
 \]
 
 \paragraph{\textsf{Sufficient operators}}
@@ -705,21 +705,21 @@ sufficient to characterize the entire logic.
 
 For example:
 \[
-\begin{aligned}
-EFp &= E(\text{true}\ U\ p) \\
-AXp &= \neg EX\neg p \\
-AGp &= \neg EF\neg p
-\end{aligned}
+	\begin{aligned}
+		EFp & = E(\text{true}\ U\ p) \\
+		AXp & = \neg EX\neg p        \\
+		AGp & = \neg EF\neg p
+	\end{aligned}
 \]
 
 \[
-A(q\ U\ p) =
-\neg\left(
-E\left(
-((\neg p\ U\ \neg q)\land\neg p)
-\right)
-\lor EG\neg p
-\right)
+	A(q\ U\ p) =
+	\neg\left(
+	E\left(
+	((\neg p\ U\ \neg q)\land\neg p)
+	\right)
+	\lor EG\neg p
+	\right)
 \]
 
 \begin{center}
@@ -730,7 +730,7 @@ E\left(
 
 A \textbf{Kripke} structure is a triple:
 $$
-M = (S, R, L)
+	M = (S, R, L)
 $$
 where:
 \begin{itemize}
@@ -743,7 +743,7 @@ Basically, a Kripke structure is the model on which we check models for CTL (and
 
 $R$ is \textit{total}:
 $
-\forall s \in S
+	\forall s \in S
 $
 there exists  a state $s' \in S$ such that $(s, s') \in R$.
 
@@ -752,34 +752,34 @@ A \textbf{path} in $M$ is an infinite sequence of states $x = s_0, s_1, ...$, wh
 The truth of a CTL formula is then defined inductively:
 
 \begin{itemize}
-    \item $(M,s_0) \models p$ iff $p \in L(s_0)$,
-    for atomic proposition $p$.
+	\item $(M,s_0) \models p$ iff $p \in L(s_0)$,
+	      for atomic proposition $p$.
 
-    \item $(M,s_0) \models \neg p$ iff
-    $(M,s_0) \not\models p$.
+	\item $(M,s_0) \models \neg p$ iff
+	      $(M,s_0) \not\models p$.
 
-    \item $(M,s_0) \models p \land q$ iff
-    $(M,s_0) \models p$ and $(M,s_0) \models q$.
+	\item $(M,s_0) \models p \land q$ iff
+	      $(M,s_0) \models p$ and $(M,s_0) \models q$.
 
-    \item $(M,s_0) \models AX\,p$ iff
-    $\forall t,\ (s_0,t) \in R$,
-    $(M,t) \models p$.
+	\item $(M,s_0) \models AX\,p$ iff
+	      $\forall t,\ (s_0,t) \in R$,
+	      $(M,t) \models p$.
 
-    \item $(M,s_0) \models EX\,p$ iff
-    $\exists t,\ (s_0,t) \in R$,
-    $(M,t) \models p$.
+	\item $(M,s_0) \models EX\,p$ iff
+	      $\exists t,\ (s_0,t) \in R$,
+	      $(M,t) \models p$.
 
-    \item $(M,s_0) \models A(p\,U\,q)$ iff
-    $\forall x = s_0,s_1,s_2,\ldots,\ \exists j \geq 0$,
-    $(M,s_j) \models q$ and
-    $\forall k,\ 0 \leq k < j$,
-    $(M,s_k) \models p$.
+	\item $(M,s_0) \models A(p\,U\,q)$ iff
+	      $\forall x = s_0,s_1,s_2,\ldots,\ \exists j \geq 0$,
+	      $(M,s_j) \models q$ and
+	      $\forall k,\ 0 \leq k < j$,
+	      $(M,s_k) \models p$.
 
-    \item $(M,s_0) \models E(p\,U\,q)$ iff
-    $\exists x = s_0,s_1,s_2,\ldots,\ \exists j \geq 0$,
-    $(M,s_j) \models q$ and
-    $\forall k,\ 0 \leq k < j$,
-    $(M,s_k) \models p$.
+	\item $(M,s_0) \models E(p\,U\,q)$ iff
+	      $\exists x = s_0,s_1,s_2,\ldots,\ \exists j \geq 0$,
+	      $(M,s_j) \models q$ and
+	      $\forall k,\ 0 \leq k < j$,
+	      $(M,s_k) \models p$.
 \end{itemize}
 
 \end{document}
