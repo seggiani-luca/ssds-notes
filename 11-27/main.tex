@@ -467,12 +467,20 @@ Given the ROBDDs of $f$ and $g$ with roots $r_f$ and $r_g$ with labels $l_f$ and
 
 	      This is just pure recursion:
 	      \begin{center}
-		      \includegraphics[scale=0.26]{../figures/pure_recurse.png}
+		      \includegraphics[scale=0.23]{../figures/pure_recurse.png}
 	      \end{center}
 
 	\item If $r_f$ is labelled with variable $x$ and $C=r_g$ is a terminal node or is labelled with $y$ and $y > x$ in the ordering, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=left(r_f), C=r_g)$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B’=right(r_f), C=r_g)$.
 
+	      \begin{center}
+		      \includegraphics[scale=0.23]{../figures/robdd_left.png}
+	      \end{center}
+
 	\item Iif $r_g$ is labelled with variable $x$ and $B=r_f$ is a terminal node or is labelled with $y$ and $y > x$ in the ordering, create a node labelled $x$, whose left edge points to the BDD of $\mathrm{apply} (\text{op}, B=r_f, C=left(r_g))$ and whose right edge points to the BDD of $\mathrm{apply} (\text{op}, B=r_f, C’=right(r_g))$.
+
+	      \begin{center}
+		      \includegraphics[scale=0.23]{../figures/robdd_right.png}
+	      \end{center}
 \end{enumerate}
 
 \subsubsection{CNFs}
